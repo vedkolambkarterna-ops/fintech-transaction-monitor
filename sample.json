@@ -1,0 +1,20 @@
+[
+  {
+    "id": "T1",
+    "account": "DEMO-A",
+    "timestamp": "2026-01-01T10:00:00Z",
+    "amount_eur": "1200.00"
+  },
+  {
+    "id": "T2",
+    "account": "DEMO-A",
+    "timestamp": "2026-01-01T10:01:00Z",
+    "amount_eur": "20.00"
+  },
+  {
+    "id": "T3",
+    "account": "DEMO-A",
+    "timestamp": "2026-01-01T10:02:00Z",
+    "amount_eur": "30.00"
+  }
+]
