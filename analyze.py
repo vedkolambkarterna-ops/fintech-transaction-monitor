@@ -4,7 +4,10 @@ from collections import defaultdict, deque
 from decimal import Decimal
 
 def analyze(transactions, amount_threshold=1000, velocity=3, window_minutes=10):
-    if velocity < 1 or window_minutes < 1 or Decimal(str(amount_threshold)) <= 0:
+    limit = Decimal(str(amount_threshold))
+    if not limit.is_finite() or limit <= 0:
+        raise ValueError("Amount threshold must be finite and positive")
+    if any(type(n) is not int or n < 1 for n in (velocity, window_minutes)):
         raise ValueError("Thresholds must be positive")
     def time(t):
         result = datetime.fromisoformat(t["timestamp"].replace("Z","+00:00"))
@@ -26,7 +29,7 @@ def analyze(transactions, amount_threshold=1000, velocity=3, window_minutes=10):
         while queue and now - queue[0] > timedelta(minutes=window_minutes):
             queue.popleft()
         queue.append(now)
-        if amount >= Decimal(str(amount_threshold)):
+        if amount >= limit:
             alerts.append({"id":t["id"],"rule":"high_value"})
         if len(queue) == velocity:
             alerts.append({"id":t["id"],"rule":"velocity"})

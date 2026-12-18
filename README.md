@@ -11,6 +11,23 @@ python -m unittest -v
 
 Python 3.10+; no third-party dependencies. Inputs are fictional. This is an AI-assisted learning prototype, not a production tool.
 
+## Sample output
+
+T1 meets the amount threshold. T3 reaches the activity threshold for its account. Use a finite positive amount limit and positive whole numbers for the transaction count and window in minutes.
+
+```json
+[
+  {
+    "id": "T1",
+    "rule": "high_value"
+  },
+  {
+    "id": "T3",
+    "rule": "velocity"
+  }
+]
+```
+
 ## Expected result
 
 The fictional sample triggers a high-value alert and a velocity alert.
